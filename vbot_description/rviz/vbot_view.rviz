@@ -1,0 +1,189 @@
+Panels:
+  - Class: rviz_common/Displays
+    Help Height: 78
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /Grid1
+        - /RobotModel1
+        - /LaserScan1
+      Splitter Ratio: 0.5
+    Tree Height: 600
+  - Class: rviz_common/Views
+    Expanded:
+      - /Current View1
+    Name: Views
+  - Class: rviz_common/Tool Properties
+    Name: Tool Properties
+
+Visualization Manager:
+  Class: ""
+  Displays:
+
+    # ---- Grille de référence ----
+    # Repère visuel : chaque cellule = 1m. Utile pour évaluer la taille des obstacles.
+    - Class: rviz_default_plugins/Grid
+      Name: Grille
+      Enabled: true
+      Alpha: 0.5
+      Cell Size: 1
+      Color: 160; 160; 164
+      Plane: XY
+      Plane Cell Count: 20
+      Reference Frame: <Fixed Frame>
+      Value: true
+
+    # ---- Modèle 3D du robot ----
+    # Reconstruit le mesh 3D en temps réel depuis /robot_description + TF.
+    # Permet de voir exactement où est le robot et son orientation.
+    - Class: rviz_default_plugins/RobotModel
+      Name: Modèle Robot
+      Enabled: true
+      Alpha: 1
+      Description Source: Topic
+      Description Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot_description
+      Visual Enabled: true
+      Value: true
+
+    # ---- Arbre de transformations TF ----
+    # Visualise toutes les frames (map, odom, base_link, base_scan, camera_*)
+    # et les relations entre elles. Indispensable pour déboguer la localisation.
+    - Class: rviz_default_plugins/TF
+      Name: Transformations TF
+      Enabled: true
+      Frame Timeout: 15
+      Marker Scale: 0.4
+      Show Arrows: true
+      Show Axes: true
+      Show Names: true
+      Value: true
+
+    # ---- Scan LiDAR ----
+    # Affiche les points mesurés par le LiDAR en rouge.
+    # Permet de voir ce que "voit" le robot : murs, meubles, passages libres.
+    - Class: rviz_default_plugins/LaserScan
+      Name: LiDAR /scan
+      Enabled: true
+      Alpha: 1
+      Autocompute Intensity Bounds: true
+      Color: 255; 50; 0
+      Color Transformer: FlatColor
+      Decay Time: 0
+      Max Color: 255; 255; 255
+      Min Color: 0; 0; 0
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.05
+      Style: Points
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /scan
+      Use Fixed Frame: true
+      Value: true
+
+    # ---- Image caméra ----
+    # Affiche le flux vidéo de la caméra RGB en overlay ou fenêtre séparée.
+    # Permet de voir ce que "voit" la caméra du robot simultanément.
+    - Class: rviz_default_plugins/Camera
+      Name: Caméra RGB
+      Enabled: true
+      Overlay Alpha: 0.5
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /camera/image_raw
+      Value: true
+      Zoom Factor: 1
+
+    # ---- Carte d'occupation (activée au Jalon 4 avec SLAM) ----
+    # Désactivée pour l'instant : /map n'existe pas avant d'avoir SLAM.
+    - Class: rviz_default_plugins/Map
+      Name: Carte (SLAM — Jalon 4)
+      Enabled: false
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /map
+      Value: false
+
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    # odom = référentiel odométrique du robot.
+    # On passe à 'map' au Jalon 4 quand SLAM publie la frame map.
+    Fixed Frame: odom
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+      Hide Inactive Icon: false
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/SetInitialPose
+      Covariance x: 0.25
+      Covariance y: 0.25
+      Covariance yaw: 0.06853891909122467
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /initialpose
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /goal_pose
+    - Class: rviz_default_plugins/PublishPoint
+      Single click: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /clicked_point
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 12
+      Enable Stereo Rendering:
+        Value: false
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Name: Vue Orbitale
+      Near Clip Distance: 0.01
+      Pitch: 1.05
+      Target Frame: base_link
+      Value: Orbit (rviz)
+      Yaw: 3.14
+    Saved: ~
+
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 900
+  Hide Left Dock: false
+  Hide Right Dock: true
+  Views:
+    collapsed: false
+  Width: 1400
+  X: 0
+  Y: 0

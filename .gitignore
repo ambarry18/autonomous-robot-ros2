@@ -1,0 +1,33 @@
+# Instructions Claude Code (privé)
+CLAUDE.md
+
+# ROS 2 — artefacts de build
+/build/
+/install/
+/log/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.eggs/
+*.egg-info/
+dist/
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Gazebo
+*.bag
+*.db3
+*.log
+
+# Cartes SLAM (générées, pas versionnées par défaut)
+vbot_slam/maps/*.pgm
+vbot_slam/maps/*.yaml
+# Décommenter pour exclure les cartes sauvegardées :
+# !vbot_slam/maps/.gitkeep
